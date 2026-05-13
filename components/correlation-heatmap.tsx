@@ -21,17 +21,17 @@ export function CorrelationHeatmap({
   ];
 
   const getColor = (value: number): string => {
-    if (value >= 80) return 'bg-[#DC3545]';
+    if (value >= 80) return 'bg-destructive';
     if (value >= 60) return 'bg-[#FF6B35]';
     if (value >= 40) return 'bg-[#F7931E]';
-    return 'bg-[#2a3f5f]';
+    return 'bg-muted';
   };
 
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="bg-[#1a1f3a] rounded-md p-6 border border-[#2a3f5f]"
+      className="bg-card rounded-md p-6 border border-border"
     >
       <h2 className="text-base font-bold mb-4 text-foreground">{title}</h2>
       
@@ -43,7 +43,7 @@ export function CorrelationHeatmap({
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: idx * 0.02 }}
-            className={`w-12 h-12 rounded flex items-center justify-center text-xs font-bold text-white cursor-pointer hover:ring-2 hover:ring-[#00A8E8] transition-all ${getColor(value)}`}
+            className={`w-12 h-12 rounded flex items-center justify-center text-xs font-bold text-white cursor-pointer hover:ring-2 hover:ring-ring transition-all ${getColor(value)}`}
             title={`${value}%`}
           >
             {value}

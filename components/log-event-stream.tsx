@@ -38,26 +38,26 @@ const generateMockLogEvents = (): LogEvent[] => {
 const getLevelIcon = (level: string) => {
   switch (level) {
     case 'error':
-      return <AlertCircle size={14} className="text-[#DC3545]" />;
+      return <AlertCircle size={14} className="text-destructive" />;
     case 'warning':
       return <AlertTriangle size={14} className="text-[#F7931E]" />;
     case 'info':
       return <Info size={14} className="text-[#00A8E8]" />;
     default:
-      return <Info size={14} className="text-[#8a92a8]" />;
+      return <Info size={14} className="text-muted-foreground" />;
   }
 };
 
 const getLevelColor = (level: string) => {
   switch (level) {
     case 'error':
-      return 'text-[#DC3545]';
+      return 'text-destructive';
     case 'warning':
       return 'text-[#F7931E]';
     case 'info':
       return 'text-[#00A8E8]';
     default:
-      return 'text-[#8a92a8]';
+      return 'text-muted-foreground';
   }
 };
 
@@ -80,13 +80,13 @@ export function LogEventStream({
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="bg-[#1a1f3a] rounded-md p-6 border border-[#2a3f5f]"
+      className="bg-card rounded-md p-6 border border-border"
     >
       <h2 className="text-base font-bold mb-4 text-foreground">{title}</h2>
       
       <div className="space-y-2 max-h-56 overflow-y-auto">
         {events.length === 0 ? (
-          <p className="text-[#8a92a8] text-sm">No logs</p>
+          <p className="text-muted-foreground text-sm">No logs</p>
         ) : (
           events.map((event, i) => (
             <motion.div
@@ -94,7 +94,7 @@ export function LogEventStream({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: i * 0.03 }}
-              className="flex items-start gap-2 p-2 bg-[#0F1629] rounded border border-[#2a3f5f] text-xs"
+              className="flex items-start gap-2 p-2 bg-card rounded border border-border text-xs"
             >
               <div className="flex-shrink-0 mt-0.5">
                 {getLevelIcon(event.level)}
@@ -103,7 +103,7 @@ export function LogEventStream({
                 <p className={`${getLevelColor(event.level)} text-xs font-mono`}>
                   {event.message}
                 </p>
-                <p className="text-[#8a92a8] text-xs mt-1">
+                <p className="text-muted-foreground text-xs mt-1">
                   {formatLogTime(event.timestamp)}
                 </p>
               </div>

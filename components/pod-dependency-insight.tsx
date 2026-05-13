@@ -33,13 +33,13 @@ const getConnectionColor = (type: string) => {
     case 'grpc': return 'text-[#06D6A0]';
     case 'database': return 'text-[#F7931E]';
     case 'cache': return 'text-[#FF6B35]';
-    case 'message-queue': return 'text-[#DC3545]';
-    default: return 'text-[#8a92a8]';
+    case 'message-queue': return 'text-destructive';
+    default: return 'text-muted-foreground';
   }
 };
 
 const getHealthColor = (errorRate: number) => {
-  if (errorRate > 0.5) return 'text-[#DC3545]';
+  if (errorRate > 0.5) return 'text-destructive';
   if (errorRate > 0.2) return 'text-[#F7931E]';
   return 'text-[#06D6A0]';
 };
@@ -52,7 +52,7 @@ export function PodDependencyInsight({
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="bg-[#1a1f3a] rounded-md p-6 border border-[#2a3f5f]"
+      className="bg-card rounded-md p-6 border border-border"
     >
       <h2 className="text-base font-bold mb-4 text-foreground">{title}</h2>
       
@@ -63,7 +63,7 @@ export function PodDependencyInsight({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: i * 0.05 }}
-            className="p-2 bg-[#0F1629] rounded border border-[#2a3f5f] text-xs"
+            className="p-2 bg-card rounded border border-border text-xs"
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2 min-w-0 flex-1">

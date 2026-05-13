@@ -28,7 +28,7 @@ export function ForecastChart({
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="bg-[#1a1f3a] rounded-md p-6 border border-[#2a3f5f]"
+      className="bg-card rounded-md p-6 border border-border"
     >
       <h2 className="text-base font-bold mb-4 text-foreground">{title}</h2>
       <ResponsiveContainer width="100%" height={240}>

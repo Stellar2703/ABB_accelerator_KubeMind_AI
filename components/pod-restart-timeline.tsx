@@ -26,7 +26,7 @@ const generateMockRestartEvents = (): RestartEvent[] => {
 };
 
 const getReasonColor = (reason: string): string => {
-  if (reason === 'CrashLoopBackOff') return 'bg-[#DC3545]';
+  if (reason === 'CrashLoopBackOff') return 'bg-destructive';
   if (reason === 'OOMKilled') return 'bg-[#FF6B35]';
   return 'bg-[#F7931E]';
 };
@@ -50,13 +50,13 @@ export function PodRestartTimeline({
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="bg-[#1a1f3a] rounded-md p-6 border border-[#2a3f5f]"
+      className="bg-card rounded-md p-6 border border-border"
     >
       <h2 className="text-base font-bold mb-4 text-foreground">{title}</h2>
       
       <div className="space-y-2 max-h-56 overflow-y-auto">
         {events.length === 0 ? (
-          <p className="text-[#8a92a8] text-sm">No restart events</p>
+          <p className="text-muted-foreground text-sm">No restart events</p>
         ) : (
           events.map((event, i) => (
             <motion.div
@@ -64,16 +64,16 @@ export function PodRestartTimeline({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: i * 0.05 }}
-              className="flex items-center justify-between p-2 bg-[#0F1629] rounded border border-[#2a3f5f] text-sm"
+              className="flex items-center justify-between p-2 bg-card rounded border border-border text-sm"
             >
               <div className="flex items-center gap-2 min-w-0">
                 <div className={`w-2 h-2 rounded-full ${getReasonColor(event.reason)} flex-shrink-0`} />
                 <div className="truncate">
                   <p className="text-foreground truncate">{event.podName}</p>
-                  <p className="text-[#8a92a8] text-xs">{event.reason}</p>
+                  <p className="text-muted-foreground text-xs">{event.reason}</p>
                 </div>
               </div>
-              <div className="flex items-center gap-1 text-[#8a92a8] text-xs flex-shrink-0 ml-2">
+              <div className="flex items-center gap-1 text-muted-foreground text-xs flex-shrink-0 ml-2">
                 <Clock size={12} />
                 {formatTime(event.timestamp)}
               </div>

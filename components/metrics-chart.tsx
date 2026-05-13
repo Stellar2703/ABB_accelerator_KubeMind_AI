@@ -12,9 +12,9 @@ export function MetricsChart() {
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        className="bg-[#1a1f3a] rounded-md p-6 border border-[#2a3f5f] h-64 flex items-center justify-center"
+        className="bg-card rounded-md p-6 border border-border h-64 flex items-center justify-center"
       >
-        <p className="text-[#8a92a8]">Loading metrics...</p>
+        <p className="text-muted-foreground">Loading metrics...</p>
       </motion.div>
     );
   }
@@ -29,7 +29,7 @@ export function MetricsChart() {
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="bg-[#1a1f3a] rounded-md p-6 border border-[#2a3f5f]"
+      className="bg-card rounded-md p-6 border border-border"
     >
       <h2 className="text-base font-bold mb-4 text-foreground">System Metrics</h2>
       <ResponsiveContainer width="100%" height={240}>

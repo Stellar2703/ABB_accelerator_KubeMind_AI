@@ -1,0 +1,364 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+/* Docker Desktop Inspired Theme - Light Mode */
+:root {
+  /* Force light mode */
+  color-scheme: light;
+  
+  /* Docker light palette */
+  --background: #FFFFFF;
+  --foreground: #1a1f3a;
+  --card: #F8F9FA;
+  --card-foreground: #1a1f3a;
+  --popover: #F8F9FA;
+  --popover-foreground: #1a1f3a;
+  
+  /* Red accent (Docker-inspired) */
+  --primary: #DC3545;
+  --primary-foreground: #FFFFFF;
+  --secondary: #E9ECEF;
+  --secondary-foreground: #495057;
+  
+  /* Muted colors for secondary elements */
+  --muted: #E9ECEF;
+  --muted-foreground: #6C757D;
+  --accent: #DC3545;
+  --accent-foreground: #FFFFFF;
+  
+  /* Status colors */
+  --destructive: #DC3545;
+  --destructive-foreground: #FFFFFF;
+  --border: #DEE2E6;
+  --input: #F8F9FA;
+  --ring: #DC3545;
+  
+  /* Chart colors - red/orange based palette */
+  --chart-1: #DC3545;
+  --chart-2: #FF6B35;
+  --chart-3: #F7931E;
+  --chart-4: #00A8E8;
+  --chart-5: #06D6A0;
+  
+  --radius: 0.5rem;
+  
+  /* Sidebar */
+  --sidebar: #F8F9FA;
+  --sidebar-foreground: #1a1f3a;
+  --sidebar-primary: #DC3545;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #E9ECEF;
+  --sidebar-accent-foreground: #495057;
+  --sidebar-border: #DEE2E6;
+  --sidebar-ring: #DC3545;
+}
+
+.dark {
+  --background: #0A0E27;
+  --foreground: #E8EAED;
+  --card: #1a1f3a;
+  --card-foreground: #E8EAED;
+  --popover: #1a1f3a;
+  --popover-foreground: #E8EAED;
+  --primary: #DC3545;
+  --primary-foreground: #FFFFFF;
+  --secondary: #2a3f5f;
+  --secondary-foreground: #E8EAED;
+  --muted: #2a3f5f;
+  --muted-foreground: #8a92a8;
+  --accent: #DC3545;
+  --accent-foreground: #FFFFFF;
+  --destructive: #FF4757;
+  --destructive-foreground: #FFFFFF;
+  --border: #2a3f5f;
+  --input: #1a1f3a;
+  --ring: #DC3545;
+  --chart-1: #DC3545;
+  --chart-2: #FF6B35;
+  --chart-3: #F7931E;
+  --chart-4: #00A8E8;
+  --chart-5: #06D6A0;
+  --sidebar: #0F1629;
+  --sidebar-foreground: #E8EAED;
+  --sidebar-primary: #DC3545;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #2a3f5f;
+  --sidebar-accent-foreground: #E8EAED;
+  --sidebar-border: #2a3f5f;
+  --sidebar-ring: #DC3545;
+}
+
+@theme inline {
+  --font-sans: 'Geist', 'Geist Fallback';
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Docker Desktop Style - Clean, Minimal Cards */
+.glass {
+  @apply bg-[#1a1f3a] border border-[#2a3f5f] rounded-md;
+}
+
+.glass-primary {
+  @apply bg-[#DC3545]/5 border border-[#DC3545]/30 rounded-md;
+}
+
+.glass-success {
+  @apply bg-[#06D6A0]/5 border border-[#06D6A0]/30 rounded-md;
+}
+
+.glass-warning {
+  @apply bg-[#F7931E]/5 border border-[#F7931E]/30 rounded-md;
+}
+
+.glass-danger {
+  @apply bg-[#FF4757]/5 border border-[#FF4757]/30 rounded-md;
+}
+
+/* Docker Red Glow Effects - Subtle, Modern */
+.glow-red {
+  @apply shadow-md shadow-[#DC3545]/10 hover:shadow-[#DC3545]/20 transition-all duration-300;
+}
+
+.glow-blue {
+  @apply shadow-md shadow-[#00A8E8]/10 hover:shadow-[#00A8E8]/20 transition-all duration-300;
+}
+
+.glow-green {
+  @apply shadow-md shadow-[#06D6A0]/10 hover:shadow-[#06D6A0]/20 transition-all duration-300;
+}
+
+.glow-yellow {
+  @apply shadow-md shadow-[#F7931E]/10 hover:shadow-[#F7931E]/20 transition-all duration-300;
+}
+
+.glow-purple {
+  @apply shadow-md shadow-[#DC3545]/10 hover:shadow-[#DC3545]/20 transition-all duration-300;
+}
+
+/* Docker Desktop Gradient - Subtle, Professional */
+.gradient-mesh {
+  background: linear-gradient(135deg, rgba(220, 53, 69, 0.05) 0%, rgba(242, 113, 28, 0.05) 100%);
+}
+
+.dark .gradient-mesh {
+  background: linear-gradient(135deg, rgba(220, 53, 69, 0.03) 0%, rgba(242, 113, 28, 0.03) 100%);
+}
+
+/* Animations */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(59, 130, 246, 0);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 3s infinite;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.1) 50%, transparent 100%);
+  background-size: 1000px 100%;
+}
+
+@keyframes radar-sweep {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-radar {
+  animation: radar-sweep 3s linear infinite;
+}
+
+@keyframes data-flow {
+  0% {
+    stroke-dashoffset: 1000;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-data-flow {
+  animation: data-flow 2s linear infinite;
+}
+
+/* Charts and Data Visualization */
+.chart-container {
+  @apply relative rounded-lg overflow-hidden;
+}
+
+.heatmap-cell {
+  @apply transition-all duration-200 hover:opacity-100 hover:scale-105;
+}
+
+/* Status Indicators - Docker Style */
+.status-running {
+  @apply w-2 h-2 bg-[#06D6A0] rounded-full animate-pulse;
+}
+
+.status-pending {
+  @apply w-2 h-2 bg-[#F7931E] rounded-full animate-pulse;
+}
+
+.status-failed {
+  @apply w-2 h-2 bg-[#DC3545] rounded-full animate-pulse;
+}
+
+.status-unknown {
+  @apply w-2 h-2 bg-[#8a92a8] rounded-full;
+}
+
+/* Table Enhancements */
+.table-row-hover {
+  @apply hover:bg-[#2a3f5f]/30 transition-colors duration-200;
+}
+
+.table-cell-highlight {
+  @apply bg-[#DC3545]/10 font-semibold;
+}
+
+/* Cards with Docker Style */
+.card-elevated {
+  @apply relative rounded-md border border-[#2a3f5f] bg-[#1a1f3a] shadow-md;
+}
+
+.card-outlined {
+  @apply relative rounded-md border-2 border-[#DC3545]/30 bg-transparent;
+}
+
+/* Badges - Docker Red Accent */
+.badge-success {
+  @apply inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#06D6A0]/10 text-[#06D6A0] text-xs font-medium border border-[#06D6A0]/30;
+}
+
+.badge-warning {
+  @apply inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#F7931E]/10 text-[#F7931E] text-xs font-medium border border-[#F7931E]/30;
+}
+
+.badge-danger {
+  @apply inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#DC3545]/10 text-[#DC3545] text-xs font-medium border border-[#DC3545]/30;
+}
+
+.badge-info {
+  @apply inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#00A8E8]/10 text-[#00A8E8] text-xs font-medium border border-[#00A8E8]/30;
+}
+
+/* Progress Bars - Docker Red Theme */
+.progress-bar {
+  @apply h-2 bg-[#2a3f5f] rounded-sm overflow-hidden;
+}
+
+.progress-fill {
+  @apply h-full rounded-sm transition-all duration-500 ease-out;
+}
+
+.progress-fill-success {
+  @apply bg-[#06D6A0];
+}
+
+.progress-fill-warning {
+  @apply bg-[#F7931E];
+}
+
+.progress-fill-danger {
+  @apply bg-[#DC3545];
+}
+
+.progress-fill-info {
+  @apply bg-[#00A8E8];
+}
+
+/* Scrollbar Styling - Docker Style */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-[#0A0E27];
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-[#2a3f5f] hover:bg-[#DC3545]/50 rounded;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-[#DC3545];
+}

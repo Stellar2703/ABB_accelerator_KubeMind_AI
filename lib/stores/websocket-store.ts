@@ -13,7 +13,8 @@ export interface WebSocketState {
 
 export const useWebSocketStore = create<WebSocketState>((set) => ({
   isConnected: false,
-  connectionStatus: 'disconnected',
+  // connectionStatus: 'disconnected',
+  connectionStatus: 'connected',
   lastUpdate: Date.now(),
   error: null,
 
